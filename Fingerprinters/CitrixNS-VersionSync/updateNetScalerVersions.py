@@ -55,7 +55,6 @@ def warmupAndVerify(oSession):
         exit()
     dctModelJson = json.loads(unescape(sResp.split('modelJson')[1].split('>')[1].split('<')[0]))
     sXSRF = dctModelJson['antiForgery']['value']
-    #> TODO: This contains the XSRF cookie to be used in the actual login request, POST DATA: idsrv.xsrf=CfDJ8FVJDF-xZ3BBsTGycLOdAJCk0C-XpKx8Vsb0FWTjHEpZoDackf3h4NgXAukP6MIWqh0aohhMGq3TNAW6ASchvedtTWYdK3B9yb6l7RnPZrbTWvWqw_MayKFIBBuS-NtCVtGRmqyPCUtLkNsIogj2iK0&username=delivery.supplier%40ebo-enterprises.com&password=L2pCFKMGl3hPWGXLeahA%24&rememberMe=false
     return oSession, sLoginURL, sXSRF
 
 def doLogin(oSession, sLoginURL, sXSRF, sUsername, sPassword, sTOTP, boolVerbose=False):
